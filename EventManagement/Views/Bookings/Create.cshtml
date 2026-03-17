@@ -1,0 +1,63 @@
+﻿@model EventManagement.Models.Bookings
+
+@{
+    ViewData["Title"] = "Book an Event";
+}
+
+<h2 class="mb-4 text-primary">Book an Event</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- Event Selection -->
+                    <div class="mb-3">
+                        <label asp-for="EventID" class="form-label fw-bold">Event</label>
+                        <select asp-for="EventID" class="form-select" asp-items="ViewBag.Events">
+                            <option value="">-- Select Event --</option>
+                        </select>
+                        <span asp-validation-for="EventID" class="text-danger"></span>
+                    </div>
+
+                    <!-- Venue Selection -->
+                    <div class="mb-3">
+                        <label asp-for="VenueID" class="form-label fw-bold">Venue</label>
+                        <select asp-for="VenueID" class="form-select" asp-items="ViewBag.Venues">
+                            <option value="">-- Select Venue --</option>
+                        </select>
+                        <span asp-validation-for="VenueID" class="text-danger"></span>
+                    </div>
+
+                    <!-- Booking Date -->
+                    <div class="mb-3">
+                        <label asp-for="BookingDate" class="form-label fw-bold">Booking Date</label>
+                        <input asp-for="BookingDate" type="date" class="form-control" />
+                        <span asp-validation-for="BookingDate" class="text-danger"></span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-calendar-check"></i> Book
+                        </button>
+                        <a asp-action="UserView" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-muted text-center">
+                Fill out all fields to book your event
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

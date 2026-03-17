@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "EventEase Home";
+}
+
+<div style="
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80&blur=2');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 40px;
+">
+
+    <div class="text-center text-white mb-5" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
+        <h1 class="display-4">EventEase</h1>
+        <p class="lead">Smart venue booking and event management platform</p>
+        <hr style="border-color: white;" />
+    </div>
+
+    <div class="row">
+        <!-- Browse Events -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg h-100" style="background-color: rgba(255,255,255,0.8);">
+                <img src="https://picsum.photos/400/200?random=1" class="card-img-top" />
+                <div class="card-body text-center">
+                    <h4 class="card-title">Browse Events</h4>
+                    <p class="card-text">Explore upcoming events happening across different venues.</p>
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-primary">View Events</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Venues -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg h-100" style="background-color: rgba(255,255,255,0.8);">
+                <img src="https://picsum.photos/400/200?random=2" class="card-img-top" />
+                <div class="card-body text-center">
+                    <h4 class="card-title">Available Venues</h4>
+                    <p class="card-text">Discover venues with different capacities and locations.</p>
+                    <a asp-controller="Venues" asp-action="Index" class="btn btn-success">Browse Venues</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Book Venue -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg h-100" style="background-color: rgba(255,255,255,0.8);">
+                <img src="https://picsum.photos/400/200?random=3" class="card-img-top" />
+                <div class="card-body text-center">
+                    <h4 class="card-title">Make a Booking</h4>
+                    <p class="card-text">Schedule an event and book a venue easily.</p>
+                    <a asp-controller="Bookings" asp-action="Create" class="btn btn-warning">Book Venue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

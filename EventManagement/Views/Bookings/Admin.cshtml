@@ -1,0 +1,36 @@
+﻿@model IEnumerable<EventManagement.Models.BookingUserViewModel>
+
+@{
+    ViewData["Title"] = "Manage Bookings";
+}
+
+<h2>Manage Bookings</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Booking</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Booking Date</th>
+            <th>Event</th>
+            <th>Venue</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BookingDate.ToShortDateString()</td>
+                <td>@item.EventName</td>
+                <td>@item.VenueName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.BookingID" class="btn btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.BookingID" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

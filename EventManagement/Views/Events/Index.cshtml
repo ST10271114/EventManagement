@@ -1,0 +1,33 @@
+﻿@model IEnumerable<EventManagement.Models.Events>
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div style="
+    background-image: url('https://images.unsplash.com/photo-1565120130286-6b9833c536b0?auto=format&fit=crop&w=1950&q=80&blur=2');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 40px;
+">
+
+    <h2 class="text-center mb-4 text-white" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">Upcoming Events</h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-lg h-100" style="background-color: rgba(255,255,255,0.8);">
+                    <img src="https://picsum.photos/400/200?random=@item.EventID" class="card-img-top" />
+                    <div class="card-body">
+                        <h5 class="card-title">@item.EventName</h5>
+                        <p><strong>Date:</strong> @item.Date.ToShortDateString()</p>
+                        <p>@item.Description</p>
+                        <a asp-action="Details" asp-route-id="@item.EventID" class="btn btn-primary">View Details</a>
+                        <a asp-controller="Bookings" asp-action="Create" class="btn btn-success">Book Event</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
